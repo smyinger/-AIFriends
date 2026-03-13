@@ -17,7 +17,7 @@ class LoginView(APIView):
                 })
             user = authenticate(username=username, password=password)
             if user:
-                user_profile = UserProfile.objects.get(username=username)   # 获取用户其他属性信息
+                user_profile = UserProfile.objects.get(user=user)   # 获取用户其他属性信息
                 refresh = RefreshToken.for_user(user)   # 生成jwt-token
                 response = Response({
                     'result': 'success',
@@ -25,7 +25,7 @@ class LoginView(APIView):
                     'user_id': user.id,
                     'username': user.username,
                     'photo': user_profile.photo.url,    #必须加url
-                    'profile': user_profile.pofile,
+                    'profile': user_profile.profile,
                 })
                 response.set_cookie(
                     key='refresh_token',
@@ -40,6 +40,8 @@ class LoginView(APIView):
                 'result': '用户名或密码错误'
             })
         except:
+            import traceback
+            print(traceback.format_exc())
             return Response({
                 'result': '系统异常，请稍后重试'
             })
