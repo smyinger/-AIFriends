@@ -22,7 +22,6 @@ async function handleLogout() {
       await router.push({name: 'homepage-index'})
     }
   } catch (err) {
-    console.log(err)
   }
 }
 </script>
